@@ -260,6 +260,12 @@ export default function PuzzlesView({ userId, notify, onEarned, onProfile }) {
     )
   }
 
+  // 'endless' only exists for Tetris: other games go back to small
+  const pickKind = (k) => {
+    setKind(k)
+    if (!sizesOf(k).includes(size)) setSize('small')
+  }
+
   const current = KINDS.find((x) => x.id === kind)
   return (
     <section className="puzzles">
@@ -279,7 +285,7 @@ export default function PuzzlesView({ userId, notify, onEarned, onProfile }) {
       <h2 className="section-title">{t('1. Pick a puzzle')}</h2>
       <div className="choice-grid">
         {KINDS.map((k) => (
-          <button key={k.id} className={`choice ${kind === k.id ? 'is-active' : ''}`} onClick={() => setKind(k.id)}>
+          <button key={k.id} className={`choice ${kind === k.id ? 'is-active' : ''}`} onClick={() => pickKind(k.id)}>
             <span className="choice__icon">{k.icon}</span>
             <strong>{t(k.name)}</strong>
             <span>{t(k.text)}</span>
