@@ -85,6 +85,9 @@ function Pattern({ pattern, a, body }) {
           ))}
         </g>
       )
+    case 'bolt':
+      // a lightning bolt along the side
+      return <path d="M24 125 L58 119 L54 124 L100 116 L64 130 L68 126 L24 131 Z" fill={a} />
     case 'number': {
       // a racing number roundel on the door
       const x = body === 'f1' ? 42 : body === 'buggy' ? 60 : 56
@@ -146,10 +149,28 @@ export default function Car({ figure, silhouette = false, size = 120, className 
       <ellipse cx="60" cy="149" rx="52" ry="3.5" fill="#000" opacity="0.12" />
 
       {/* rocket flame and spoiler bits behind the body */}
-      {b.rocket && !sil && (
+      {b.rocket && (
         <g>
-          <path d="M14 121 L0 124 L14 128 Z" fill="#FFD34D" />
-          <path d="M14 122.5 L5 124.5 L14 126.5 Z" fill="#FF6A00" />
+          {/* tail fin */}
+          <path d="M18 117 L12 98 Q13 95 17 97 L36 114 Z" fill={sil ? SIL_DARK : a} />
+          {!sil && (
+            <g>
+              <path d="M15 118 L-2 125 L15 132 Z" fill="#FFD34D" />
+              <path d="M15 120 L3 125 L15 130 Z" fill="#FF6A00" />
+              <path d="M15 122.5 L8 125 L15 127.5 Z" fill="#FFFFFF" />
+            </g>
+          )}
+        </g>
+      )}
+      {/* the comet's sparkling tail */}
+      {figure.trail === 'comet' && !sil && (
+        <g>
+          <path d="M10 118 L-2 116 L10 121 Z" fill="#FFD34D" opacity="0.9" />
+          <path d="M9 124 L-4 124 L9 128 Z" fill="#FFE08A" opacity="0.85" />
+          <path d="M9 130 L-1 132 L9 133 Z" fill="#FFD34D" opacity="0.7" />
+          {[[12, 106, 4], [3, 111, 2.6], [24, 100, 2.4]].map(([x, y, r], i) => (
+            <path key={i} d={`M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3} Z`} fill="#F4B73B" />
+          ))}
         </g>
       )}
       {b.f1 && (

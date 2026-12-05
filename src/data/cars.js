@@ -31,7 +31,7 @@ export const CAR_SERIES = [
       c('Retro Bubble', 'retro', '#7FD0EC', '#FFFFFF', 8, [4, 6, 7, 4]),
       c('Pink Cruiser', 'retro', '#FF8FB1', '#FFFFFF', 9, [5, 5, 7, 4], { pattern: 'flames' }),
     ],
-    secret: c('Golden Comet', 'sports', '#FFE08A', '#E5343A', 150, [10, 9, 8, 4], { pattern: 'flames', secret: true, boost: 'speed' }),
+    secret: c('Golden Comet', 'sports', '#FFE08A', '#E5343A', 150, [10, 9, 8, 4], { pattern: 'flames', secret: true, boost: 'speed', trail: 'comet' }),
   },
   {
     id: 'cars-offroad',
@@ -69,7 +69,7 @@ export const CAR_SERIES = [
       c('Pace Car', 'muscle', '#FFD34D', '#2B2B33', 7, [7, 6, 6, 6], { pattern: 'checker' }),
       c('Kart Kid', 'buggy', '#FF8FB1', '#FFFFFF', 8, [5, 9, 7, 2], { pattern: 'number' }),
     ],
-    secret: c('Rocket Racer', 'rocket', '#FFE08A', '#FF6A00', 160, [10, 10, 6, 3], { pattern: 'flames', secret: true, boost: 'accel' }),
+    secret: c('Rocket Racer', 'rocket', '#CDD6E0', '#E5343A', 160, [10, 10, 6, 3], { pattern: 'bolt', secret: true, boost: 'accel' }),
   },
   {
     id: 'cars-city',
