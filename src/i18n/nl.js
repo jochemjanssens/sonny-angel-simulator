@@ -627,4 +627,6 @@ export default {
   "Come back tomorrow for the next door!": "Kom morgen terug voor het volgende deurtje!",
   "Missed": "Gemist",
   "This door could only be opened on its own day": "Dit deurtje kon alleen op zijn eigen dag open",
+  "Show top 10": "Toon top 10",
+  "Show top 25": "Toon top 25",
 }

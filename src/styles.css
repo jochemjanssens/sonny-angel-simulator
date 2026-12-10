@@ -4631,3 +4631,7 @@ h3 {
   font-size: 0.75rem;
   opacity: 0.9;
 }
+.hs__more {
+  display: block;
+  margin: 8px auto 0;
+}

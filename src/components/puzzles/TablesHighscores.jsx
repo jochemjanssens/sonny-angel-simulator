@@ -32,10 +32,12 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
   const { t } = useT()
   const [data, setData] = useState(null)
   const [now, setNow] = useState(Date.now())
+  const [all, setAll] = useState(false)
 
   useEffect(() => {
     let live = true
     setData(null)
+    setAll(false)
     rpc('tables_highscores', { p_size: size })
       .then((d) => live && setData(d))
       .catch(() => live && setData({ error: true }))
@@ -73,7 +75,7 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
         <p className="hs__empty">{t('No scores yet this week. Be the first!')}</p>
       ) : (
         <ol className="hs__list">
-          {data.top.map((row, i) => (
+          {data.top.slice(0, all ? 25 : 10).map((row, i) => (
             <li key={i} className={row.user_id === userId ? 'is-me' : ''}>
               <span className="hs__rank">{MEDALS[i] ?? i + 1}</span>
               {row.username && onProfile ? (
@@ -88,6 +90,11 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
             </li>
           ))}
         </ol>
+      )}
+      {data.top.length > 10 && (
+        <button className="btn btn--ghost btn--sm hs__more" onClick={() => setAll(!all)}>
+          {all ? t('Show top 10') : t('Show top 25')}
+        </button>
       )}
       <p className="hs__mine">
         {data.mine ? t(size === 'endless' ? 'Your best this week: {n} lines' : 'Your best this week: {n} points', { n: data.mine }) : t("You haven't played this week yet.")}

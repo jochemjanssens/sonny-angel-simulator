@@ -578,7 +578,7 @@ begin
     from public.puzzle_sessions
     where kind = (case p_size when 'endless' then 'tetris' else 'tables' end) and size = p_size and score > 0 and finished_at >= wk
   ), ranked as (
-    select * from runs order by n > 1, score desc, at limit 10
+    select * from runs order by n > 1, score desc, at limit 25
   )
   select coalesce(jsonb_agg(jsonb_build_object('user_id', r.user_id, 'username', pr.username, 'score', r.score) order by r.n > 1, r.score desc, r.at), '[]')
     into top
