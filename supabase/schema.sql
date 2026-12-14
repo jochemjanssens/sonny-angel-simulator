@@ -1359,6 +1359,36 @@ begin
   return jsonb_build_object('fig_id', fig, 'is_new', fresh);
 end $$;
 
+-- ---------------------------------------------------------------- weekly prizes
+
+-- Whether the winner has been shown their prize (in the popup when they open the site).
+alter table public.tables_prizes add column if not exists seen boolean not null default false;
+alter table public.trial_prizes add column if not exists seen boolean not null default false;
+
+-- Called when the app opens: settles last week's highscores (times tables,
+-- endless Tetris and the time trials), so the free spins are given out even if
+-- nobody looks at a ranking, and returns the prizes this player hasn't seen yet
+-- (marking them as seen, so the popup comes once).
+create or replace function public.weekly_prizes() returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare u uuid := public._uid();
+  res jsonb;
+begin
+  perform public._settle_tables_weeks();
+  perform public._settle_trial_weeks();
+  select coalesce(jsonb_agg(x order by x->>'week', x->>'game', x->>'id'), '[]') into res
+  from (
+    select jsonb_build_object('week', week, 'game', case size when 'endless' then 'endless' else 'tables' end, 'id', size, 'rank', rank, 'spins', spins, 'score', score) as x
+      from public.tables_prizes where user_id = u and not seen
+    union all
+    select jsonb_build_object('week', week, 'game', 'trial', 'id', track_id, 'rank', rank, 'spins', spins, 'time_ms', time_ms)
+      from public.trial_prizes where user_id = u and not seen
+  ) p;
+  update public.tables_prizes set seen = true where user_id = u and not seen;
+  update public.trial_prizes set seen = true where user_id = u and not seen;
+  return res;
+end $$;
+
 -- ---------------------------------------------------------------- permissions
 
 -- Supabase grants table access to its roles by default; RLS above limits reads,
@@ -1397,7 +1427,8 @@ grant execute on function
   public.accept_offer(uuid),
   public.reject_offer(uuid),
   public.withdraw_offer(uuid),
-  public.open_advent_door(int)
+  public.open_advent_door(int),
+  public.weekly_prizes()
 to authenticated;
 -- RLS policies call auth.uid(); _uid is used inside the functions above.
 grant execute on function public._uid() to authenticated;

@@ -9,6 +9,7 @@ import RaceView from './components/race/RaceView'
 import BlindBoxOpener from './components/BlindBoxOpener'
 import FigureModal from './components/FigureModal'
 import LuckyWheel from './components/LuckyWheel'
+import WeeklyPrizes from './components/WeeklyPrizes'
 import { LoginScreen, SetupNeeded, UsernameScreen } from './components/AuthScreens'
 import { DAILY_ALLOWANCE, FIGURES, FIGURE_BY_ID, SERIES_BY_ID, euro } from './data/collections'
 import MultiBoxOpener from './components/MultiBoxOpener'
@@ -65,6 +66,8 @@ function Game({ userId }) {
   const [gift, setGift] = useState(null)
   const [wheelOpen, setWheelOpen] = useState(false)
   const giftAsked = useRef(false)
+  const [prizes, setPrizes] = useState(null)
+  const prizesAsked = useRef(false)
 
   const notify = useCallback((msg) => {
     const id = Date.now()
@@ -100,6 +103,22 @@ function Game({ userId }) {
       })
       .catch(() => {})
   }, [needsGift, game])
+
+  // Last week's highscore prizes: the server settles the weeks when the site
+  // opens and returns the free spins this player hasn't been shown yet.
+  const hasUsername = !!game.state?.username
+  useEffect(() => {
+    if (!hasUsername || prizesAsked.current) return
+    prizesAsked.current = true
+    rpc('weekly_prizes')
+      .then((list) => {
+        if (list?.length) {
+          setPrizes(list)
+          game.refresh()
+        }
+      })
+      .catch(() => {})
+  }, [hasUsername, game])
 
   const state = game.state
   if (!state) return <div className="boot">{game.error ? t("Couldn't load your game: {error}", { error: game.error }) : t('Loading your shelf…')}</div>
@@ -312,6 +331,17 @@ function Game({ userId }) {
           }}
           onDone={game.refresh}
           onClose={() => setWheelOpen(false)}
+        />
+      )}
+
+      {prizes && !gift && (
+        <WeeklyPrizes
+          prizes={prizes}
+          onWheel={() => {
+            setPrizes(null)
+            setWheelOpen(true)
+          }}
+          onClose={() => setPrizes(null)}
         />
       )}
 

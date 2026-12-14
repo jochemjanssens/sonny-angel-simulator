@@ -629,4 +629,6 @@ export default {
   "This door could only be opened on its own day": "Dit deurtje kon alleen op zijn eigen dag open",
   "Show top 10": "Toon top 10",
   "Show top 25": "Toon top 25",
+  "You won free spins!": "Je hebt gratis draaien gewonnen!",
+  "Last week's highscores are in. You won {n} free wheel spins:": "De highscores van vorige week zijn bekend. Je wint {n} gratis draaien aan het rad:",
 }

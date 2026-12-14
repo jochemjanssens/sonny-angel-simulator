@@ -4635,3 +4635,44 @@ h3 {
   display: block;
   margin: 8px auto 0;
 }
+
+/* ---------- weekly prize popup ---------- */
+
+.prizes__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  text-align: left;
+}
+.prizes__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--cream);
+  margin-bottom: 6px;
+}
+.prizes__medal {
+  font-size: 1.4rem;
+}
+.prizes__game {
+  flex: 1;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+}
+.prizes__game small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.prizes__spins {
+  color: var(--red);
+  white-space: nowrap;
+}
+.prizes__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
