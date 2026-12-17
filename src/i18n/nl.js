@@ -631,4 +631,6 @@ export default {
   "Show top 25": "Toon top 25",
   "You won free spins!": "Je hebt gratis draaien gewonnen!",
   "Last week's highscores are in. You won {n} free wheel spins:": "De highscores van vorige week zijn bekend. Je wint {n} gratis draaien aan het rad:",
+  "All-time record": "Record aller tijden",
+  "Your all-time best: {n} lines": "Jouw beste ooit: {n} lijnen",
 }

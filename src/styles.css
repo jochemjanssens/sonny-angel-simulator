@@ -4676,3 +4676,41 @@ h3 {
   justify-content: center;
   flex-wrap: wrap;
 }
+
+.hs__record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff3c4, #ffe08a);
+  border: 2px solid var(--gold);
+}
+.hs__record.is-me {
+  border-color: var(--red);
+}
+.hs__record-icon {
+  font-size: 1.8rem;
+}
+.hs__record-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hs__record-text small {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.hs__record-text .user-link {
+  text-align: left;
+  padding: 0;
+}
+.hs__record-score {
+  color: var(--red);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}

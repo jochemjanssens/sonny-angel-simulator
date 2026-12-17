@@ -570,6 +570,8 @@ declare u uuid := public._uid();
   top jsonb;
   mine int;
   last jsonb;
+  rec jsonb;
+  my_rec int;
 begin
   perform public._settle_tables_weeks();
   with runs as (
@@ -589,7 +591,14 @@ begin
     into last
   from public.tables_prizes p left join public.profiles pr on pr.id = p.user_id
   where p.size = p_size and p.week = (date_trunc('week', now() at time zone 'UTC') - interval '7 days')::date;
-  return jsonb_build_object('top', top, 'mine', mine, 'last', last, 'ends_at', wk + interval '7 days');
+  -- the all-time record (any week), and this player's own all-time best
+  select jsonb_build_object('user_id', ps.user_id, 'username', pr.username, 'score', ps.score, 'at', ps.finished_at) into rec
+  from public.puzzle_sessions ps left join public.profiles pr on pr.id = ps.user_id
+  where ps.kind = (case p_size when 'endless' then 'tetris' else 'tables' end) and ps.size = p_size and ps.score > 0 and ps.finished_at is not null
+  order by ps.score desc, ps.finished_at limit 1;
+  select max(score) into my_rec from public.puzzle_sessions
+    where kind = (case p_size when 'endless' then 'tetris' else 'tables' end) and size = p_size and user_id = u;
+  return jsonb_build_object('top', top, 'mine', mine, 'last', last, 'ends_at', wk + interval '7 days', 'record', rec, 'my_record', my_rec);
 end $$;
 
 -- The bank always buys, for a fixed share of the market value.

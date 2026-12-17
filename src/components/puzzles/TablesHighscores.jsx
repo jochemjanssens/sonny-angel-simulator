@@ -29,7 +29,7 @@ export function RankingRules({ race = false }) {
   )
 }
 export default function TablesHighscores({ userId, size, refreshKey, onProfile }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const [data, setData] = useState(null)
   const [now, setNow] = useState(Date.now())
   const [all, setAll] = useState(false)
@@ -70,6 +70,28 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
         {size !== 'endless' && `${t(TABLES_SIZES[size].label)} · `}
         {t('Ends in {time} (Monday 00:00 UTC)', { time: left })}
       </p>
+      {size === 'endless' && data.record && (
+        <div className={`hs__record ${data.record.user_id === userId ? 'is-me' : ''}`}>
+          <span className="hs__record-icon" aria-hidden>
+            👑
+          </span>
+          <span className="hs__record-text">
+            <small>{t('All-time record')}</small>
+            {data.record.username && onProfile ? (
+              <button className="user-link" onClick={() => onProfile(data.record.user_id)}>
+                {name(data.record)}
+              </button>
+            ) : (
+              <span>{name(data.record)}</span>
+            )}
+            <small>{new Date(data.record.at).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</small>
+          </span>
+          <strong className="hs__record-score">{t('{n} lines', { n: data.record.score })}</strong>
+        </div>
+      )}
+      {size === 'endless' && data.my_record > 0 && (
+        <p className="hs__mine">{t('Your all-time best: {n} lines', { n: data.my_record })}</p>
+      )}
       <RankingRules />
       {data.top.length === 0 ? (
         <p className="hs__empty">{t('No scores yet this week. Be the first!')}</p>
