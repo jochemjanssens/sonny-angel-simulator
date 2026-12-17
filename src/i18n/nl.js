@@ -633,4 +633,5 @@ export default {
   "Last week's highscores are in. You won {n} free wheel spins:": "De highscores van vorige week zijn bekend. Je wint {n} gratis draaien aan het rad:",
   "All-time record": "Record aller tijden",
   "Your all-time best: {n} lines": "Jouw beste ooit: {n} lijnen",
+  "Your all-time best: {n} points": "Jouw beste ooit: {n} punten",
 }

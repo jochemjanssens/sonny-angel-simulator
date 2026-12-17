@@ -70,7 +70,7 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
         {size !== 'endless' && `${t(TABLES_SIZES[size].label)} · `}
         {t('Ends in {time} (Monday 00:00 UTC)', { time: left })}
       </p>
-      {size === 'endless' && data.record && (
+      {data.record && (
         <div className={`hs__record ${data.record.user_id === userId ? 'is-me' : ''}`}>
           <span className="hs__record-icon" aria-hidden>
             👑
@@ -86,11 +86,11 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
             )}
             <small>{new Date(data.record.at).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</small>
           </span>
-          <strong className="hs__record-score">{t('{n} lines', { n: data.record.score })}</strong>
+          <strong className="hs__record-score">{t(size === 'endless' ? '{n} lines' : '{n} points', { n: data.record.score })}</strong>
         </div>
       )}
-      {size === 'endless' && data.my_record > 0 && (
-        <p className="hs__mine">{t('Your all-time best: {n} lines', { n: data.my_record })}</p>
+      {data.my_record > 0 && (
+        <p className="hs__mine">{t(size === 'endless' ? 'Your all-time best: {n} lines' : 'Your all-time best: {n} points', { n: data.my_record })}</p>
       )}
       <RankingRules />
       {data.top.length === 0 ? (
