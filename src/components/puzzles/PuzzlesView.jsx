@@ -8,6 +8,7 @@ import TetrisGame from './TetrisGame'
 import ColoringGame from './ColoringGame'
 import TablesGame from './TablesGame'
 import TablesHighscores from './TablesHighscores'
+import { deviceOf } from '../../lib/device'
 import { WORD_CATEGORIES, CATEGORY_BY_ID, SWEDISH_WORDS } from '../../puzzles/words.js'
 import { makeWordSearch } from '../../puzzles/wordsearch.js'
 import { makeBinary, binarySize } from '../../puzzles/binary.js'
@@ -148,7 +149,10 @@ export default function PuzzlesView({ userId, notify, onEarned, onProfile }) {
         session.kind === 'tables'
           ? await rpc('finish_tables', { p_session: session.id, p_correct: tally.correct, p_wrong: tally.wrong })
           : session.size === 'endless'
-            ? await rpc('finish_tetris', { p_session: session.id, p_lines: tally.lines })
+            ? await rpc('finish_tetris', { p_session: session.id, p_lines: tally.lines, p_device: deviceOf() }).catch((err) =>
+                // the server doesn't know about devices yet (SQL 041 not run): pay without it
+                /p_device|could not find the function/i.test(err.message) ? rpc('finish_tetris', { p_session: session.id, p_lines: tally.lines }) : Promise.reject(err),
+              )
             : await rpc('finish_puzzle', { p_session: session.id })
       paid(Number(pay), tally)
     } catch (err) {

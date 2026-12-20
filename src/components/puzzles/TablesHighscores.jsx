@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { rpc } from '../../lib/supabase'
 import { TABLES_SIZES } from '../../puzzles/tables.js'
 import { useT } from '../../i18n'
+import { isMobileDevice } from '../../lib/device'
 
 const MEDALS = ['🥇', '🥈', '🥉']
 
-const SIZE_LABEL = { small: 'Small', medium: 'Medium', large: 'Large', endless: 'Endless Tetris' }
+const SIZE_LABEL = { small: 'Small', medium: 'Medium', large: 'Large', endless: 'Endless Tetris', endless_mobile: 'Endless Tetris' }
 
 // This week's best times-table scores for one size, or with size 'endless' the
 // most lines in endless Tetris. The top 3 of the week win free wheel spins
@@ -33,18 +34,24 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
   const [data, setData] = useState(null)
   const [now, setNow] = useState(Date.now())
   const [all, setAll] = useState(false)
+  // endless Tetris has a ranking for computers ('endless') and one for phones
+  // ('endless_mobile'); it opens on the one this device plays for
+  const here = isMobileDevice() ? 'endless_mobile' : 'endless'
+  const [board, setBoard] = useState(here)
+  const tetris = size === 'endless'
+  const which = tetris ? board : size
 
   useEffect(() => {
     let live = true
     setData(null)
     setAll(false)
-    rpc('tables_highscores', { p_size: size })
+    rpc('tables_highscores', { p_size: which })
       .then((d) => live && setData(d))
       .catch(() => live && setData({ error: true }))
     return () => {
       live = false
     }
-  }, [size, refreshKey])
+  }, [which, refreshKey])
 
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 60000)
@@ -66,8 +73,21 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
         </h3>
         <span className="hs__prize">{t('Top 3 win 3, 2 or 1 free wheel spins')}</span>
       </div>
+      {tetris && (
+        <div className="hs__boards" role="tablist">
+          {[
+            ['endless', '💻', 'Computer'],
+            ['endless_mobile', '📱', 'Phone'],
+          ].map(([b, icon, label]) => (
+            <button key={b} role="tab" aria-selected={board === b} className={`hs__board ${board === b ? 'is-active' : ''}`} onClick={() => setBoard(b)}>
+              {icon} {t(label)}
+            </button>
+          ))}
+          <small className="hs__board-note">{t(here === 'endless_mobile' ? 'Your games here count for the phone ranking.' : 'Your games here count for the computer ranking.')}</small>
+        </div>
+      )}
       <p className="hs__ends">
-        {size !== 'endless' && `${t(TABLES_SIZES[size].label)} · `}
+        {!tetris && `${t(TABLES_SIZES[size].label)} · `}
         {t('Ends in {time} (Monday 00:00 UTC)', { time: left })}
       </p>
       {data.record && (
@@ -86,11 +106,11 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
             )}
             <small>{new Date(data.record.at).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</small>
           </span>
-          <strong className="hs__record-score">{t(size === 'endless' ? '{n} lines' : '{n} points', { n: data.record.score })}</strong>
+          <strong className="hs__record-score">{t(tetris ? '{n} lines' : '{n} points', { n: data.record.score })}</strong>
         </div>
       )}
       {data.my_record > 0 && (
-        <p className="hs__mine">{t(size === 'endless' ? 'Your all-time best: {n} lines' : 'Your all-time best: {n} points', { n: data.my_record })}</p>
+        <p className="hs__mine">{t(tetris ? 'Your all-time best: {n} lines' : 'Your all-time best: {n} points', { n: data.my_record })}</p>
       )}
       <RankingRules />
       {data.top.length === 0 ? (
@@ -119,7 +139,7 @@ export default function TablesHighscores({ userId, size, refreshKey, onProfile }
         </button>
       )}
       <p className="hs__mine">
-        {data.mine ? t(size === 'endless' ? 'Your best this week: {n} lines' : 'Your best this week: {n} points', { n: data.mine }) : t("You haven't played this week yet.")}
+        {data.mine ? t(tetris ? 'Your best this week: {n} lines' : 'Your best this week: {n} points', { n: data.mine }) : t("You haven't played this week yet.")}
       </p>
       {data.last?.length > 0 && (
         <p className="hs__last">

@@ -634,4 +634,7 @@ export default {
   "All-time record": "Record aller tijden",
   "Your all-time best: {n} lines": "Jouw beste ooit: {n} lijnen",
   "Your all-time best: {n} points": "Jouw beste ooit: {n} punten",
+  "Phone": "Gsm",
+  "Your games here count for the phone ranking.": "Op dit toestel tellen je spellen mee voor de gsm-ranking.",
+  "Your games here count for the computer ranking.": "Op dit toestel tellen je spellen mee voor de computerranking.",
 }

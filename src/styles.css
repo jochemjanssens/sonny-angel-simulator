@@ -4714,3 +4714,33 @@ h3 {
   font-size: 1.1rem;
   white-space: nowrap;
 }
+
+.hs__boards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 2px;
+}
+.hs__board {
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.hs__board.is-active {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.hs__board-note {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+}

@@ -10,7 +10,7 @@ export default function WeeklyPrizes({ prizes, onWheel, onClose }) {
   const { t } = useT()
   const total = prizes.reduce((n, p) => n + p.spins, 0)
   const game = (p) => {
-    if (p.game === 'endless') return t('Endless Tetris')
+    if (p.game === 'endless') return `${t('Endless Tetris')} · ${t(p.id === 'endless_mobile' ? 'Phone' : 'Computer')}`
     if (p.game === 'tables') return `${t('Times table champion')} · ${t(TABLES_SIZES[p.id]?.label ?? p.id)}`
     return `${t('Race')} · ${t(TRACK_BY_ID[p.id]?.name ?? p.id)}`
   }
