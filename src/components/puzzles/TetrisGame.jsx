@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { isMobileDevice } from '../../lib/device'
 import { COLS, ROWS, TETRIS_LINE_REWARD, cellsOf, fits, lock, makeBag, rotate, startBoard } from '../../puzzles/tetris.js'
 import { euro } from '../../data/collections'
 import { useT } from '../../i18n'
@@ -14,21 +16,32 @@ const REPEAT_MS = 55 // and the time between repeats
 const REPEATS = new Set(['left', 'right', 'down'])
 
 // Width that lets the board, the stats and the buttons all fit on screen below
-// the sticky header (phones), at most 360px.
-function useFitWidth(ref, ready) {
+// the sticky header, at most 360px. On a phone the game fills the whole screen
+// (focus mode), so it only has to fit in there.
+function useFitWidth(ref, ready, focus) {
   const [width, setWidth] = useState(null)
   useLayoutEffect(() => {
     const measure = () => {
       const el = ref.current
       if (!el) return
-      const avail = el.parentElement.clientWidth
-      const header = document.querySelector('.header')?.offsetHeight || 0
       const stats = el.querySelector('.tet__stats')?.offsetHeight || 30
       const controls = el.querySelector('.tet__controls')?.offsetHeight || 60
-      const boardH = window.innerHeight - header - stats - controls - 44
+      const layer = focus && el.closest('.tet-focus')
+      let avail, boardH
+      if (layer) {
+        // the layer's own padding (safe areas) is already left out of its content box
+        const cs = getComputedStyle(layer)
+        const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+        avail = layer.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+        boardH = layer.clientHeight - padY - stats - controls - 24
+      } else {
+        avail = el.parentElement.clientWidth
+        const header = document.querySelector('.header')?.offsetHeight || 0
+        boardH = window.innerHeight - header - stats - controls - 44
+      }
       // the board is 10×18 cells plus a border and padding of ~12px
       const fromHeight = ((boardH - 12) * COLS) / ROWS + 12
-      const w = Math.floor(Math.max(180, Math.min(360, avail, fromHeight)))
+      const w = Math.floor(Math.max(160, Math.min(layer ? 440 : 360, avail, fromHeight)))
       setWidth((old) => (old === w ? old : w))
     }
     measure()
@@ -40,23 +53,31 @@ function useFitWidth(ref, ready) {
       window.removeEventListener('resize', measure)
       window.visualViewport?.removeEventListener('resize', measure)
     }
-  }, [ref, ready])
+  }, [ref, ready, focus])
   return width
 }
 
-export default function TetrisGame({ puzzle, onSolved }) {
+export default function TetrisGame({ puzzle, onSolved, onQuit }) {
   const { t } = useT()
   const rootRef = useRef(null)
+  // phones: the game takes the whole screen while you play, without the site around it
+  const [focus] = useState(isMobileDevice)
+  useEffect(() => {
+    if (!focus) return
+    document.body.classList.add('is-tet-focus')
+    return () => document.body.classList.remove('is-tet-focus')
+  }, [focus])
 
 
   const { seed, level = 0, endless = false } = puzzle
   const target = endless ? Infinity : puzzle.target
   const game = useRef(null)
   const [, redraw] = useState(0)
-  const width = useFitWidth(rootRef, !!game.current)
+  const width = useFitWidth(rootRef, !!game.current, focus)
 
   // bring the game into view just below the sticky header (after it got its size)
   useEffect(() => {
+    if (focus) return
     const raf = requestAnimationFrame(() => {
       const el = rootRef.current
       if (!el) return
@@ -64,7 +85,7 @@ export default function TetrisGame({ puzzle, onSolved }) {
       window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - 8 })
     })
     return () => cancelAnimationFrame(raf)
-  }, [width])
+  }, [width, focus])
   const solvedSent = useRef(false)
   const round = useRef(0)
 
@@ -297,14 +318,15 @@ export default function TetrisGame({ puzzle, onSolved }) {
   }
 
   const g = game.current
-  if (!g) return <div className="tet" ref={rootRef} />
+  const inLayer = (node) => (focus ? createPortal(<div className="tet-focus">{node}</div>, document.body) : node)
+  if (!g) return inLayer(<div className="tet" ref={rootRef} />)
   const active = new Map(cellsOf(g.piece).map(([x, y]) => [`${x},${y}`, g.piece.color]))
   let ghost = g.piece
   while (fits(g.board, { ...ghost, y: ghost.y + 1 })) ghost = { ...ghost, y: ghost.y + 1 }
   const ghostCells = new Set(cellsOf(ghost).map(([x, y]) => `${x},${y}`))
 
-  return (
-    <div className="tet" ref={rootRef} style={width ? { width } : undefined}>
+  return inLayer(
+    <div className={`tet ${focus ? 'tet--focus' : ''}`} ref={rootRef} style={width ? { width } : undefined}>
       <div className="tet__stats">
         <span>
           {t('Lines')} <strong>{Math.min(g.lines, target)}</strong>
@@ -359,6 +381,11 @@ export default function TetrisGame({ puzzle, onSolved }) {
                 {t('Stop and collect {amount}', { amount: euro(g.lines * TETRIS_LINE_REWARD) })}
               </button>
             )}
+            {onQuit && !(endless && g.lines > 0) && (
+              <button className="btn btn--ghost btn--sm" onClick={onQuit}>
+                {t('← All puzzles')}
+              </button>
+            )}
           </div>
         )}
         {(g.over || g.won) && (
@@ -380,16 +407,16 @@ export default function TetrisGame({ puzzle, onSolved }) {
         )}
       </div>
       <div className="tet__controls">
-        <button className="tet__btn" {...hold('left')} aria-label={t('Move left')}>
+        <button className="tet__btn tet__btn--left" {...hold('left')} aria-label={t('Move left')}>
           ◀
         </button>
-        <button className="tet__btn" {...hold('right')} aria-label={t('Move right')}>
+        <button className="tet__btn tet__btn--right" {...hold('right')} aria-label={t('Move right')}>
           ▶
         </button>
-        <button className="tet__btn" {...hold('down')} aria-label={t('Move down')}>
+        <button className="tet__btn tet__btn--down" {...hold('down')} aria-label={t('Move down')}>
           ▼
         </button>
-        <button className="tet__btn" {...hold('rotate')} aria-label={t('Rotate')}>
+        <button className="tet__btn tet__btn--rotate" {...hold('rotate')} aria-label={t('Rotate')}>
           ⟳
         </button>
         <button className="tet__btn tet__btn--drop" {...hold('drop')} aria-label={t('Drop')}>

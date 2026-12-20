@@ -252,7 +252,7 @@ export default function PuzzlesView({ userId, notify, onEarned, onProfile }) {
         ) : session.kind === 'differences' ? (
           <DifferencesGame key={session.id} puzzle={session.puzzle} onSolved={solved} onRetry={start} />
         ) : session.kind === 'tetris' ? (
-          <TetrisGame key={session.id} puzzle={session.puzzle} onSolved={solved} />
+          <TetrisGame key={session.id} puzzle={session.puzzle} onSolved={solved} onQuit={() => setSession(null)} />
         ) : session.kind === 'tables' ? (
           <TablesGame key={session.id} puzzle={session.puzzle} onSolved={solved} />
         ) : session.kind === 'coloring' ? (

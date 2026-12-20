@@ -4744,3 +4744,85 @@ h3 {
   font-weight: 600;
   font-size: 0.78rem;
 }
+
+/* ---------- tetris focus mode (phones) ----------
+   While you play on a phone the game covers the whole screen: no header, tabs
+   or page behind it to scroll. Stats on top, the board in the middle and the
+   buttons at the bottom like a gamepad: move with the left thumb, rotate and
+   drop with the right one. */
+
+body.is-tet-focus {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.tet-focus {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--cream);
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.tet--focus {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: none;
+}
+.tet--focus .tet__stats,
+.tet--focus .tet__controls {
+  /* the whole screen width, not only the board's */
+  width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-width: 480px;
+}
+.tet--focus .tet__stats {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+.tet--focus .tet__pause {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+.tet--focus .tet__board {
+  flex: none;
+}
+.tet--focus .tet__controls {
+  margin-top: auto;
+  padding-top: 12px;
+  grid-template-columns: 1fr 1fr 0.5fr 1.25fr;
+  grid-template-areas:
+    'left right . rotate'
+    'down down . drop';
+  gap: 10px;
+}
+.tet--focus .tet__btn {
+  font-size: 1.7rem;
+  padding: 0;
+  height: 62px;
+  border-radius: 18px;
+}
+.tet--focus .tet__btn--left {
+  grid-area: left;
+}
+.tet--focus .tet__btn--right {
+  grid-area: right;
+}
+.tet--focus .tet__btn--down {
+  grid-area: down;
+  height: 50px;
+}
+.tet--focus .tet__btn--rotate {
+  grid-area: rotate;
+  font-size: 2.5rem;
+}
+.tet--focus .tet__btn--drop {
+  grid-area: drop;
+  height: 50px;
+}
