@@ -1124,14 +1124,14 @@ insert into public.upgrade_parts (id, speed, accel, grip, weight, draw) values (
 insert into public.upgrade_parts (id, speed, accel, grip, weight, draw) values ('kit', 1, 1, 1, -1, 50)
   on conflict (id) do update set speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, draw = excluded.draw;
 delete from public.wheel_prizes;
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash5', 'cash', 5, null, 300, 0);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig1', 'figures', null, 1, 200, 1);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash10', 'cash', 10, null, 220, 2);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash20', 'cash', 20, null, 120, 3);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig2', 'figures', null, 2, 50, 4);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash15', 'cash', 15, null, 55, 5);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash50', 'cash', 50, null, 30, 6);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig3', 'figures', null, 3, 15, 7);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash100', 'cash', 100, null, 8, 8);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('secret', 'secret', null, 1, 2, 9);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash5', 'cash', 10, null, 300, 0);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig1', 'figures', null, 2, 200, 1);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash10', 'cash', 20, null, 220, 2);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash20', 'cash', 40, null, 120, 3);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig2', 'figures', null, 4, 50, 4);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash15', 'cash', 30, null, 55, 5);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash50', 'cash', 100, null, 30, 6);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig3', 'figures', null, 6, 15, 7);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash100', 'cash', 200, null, 8, 8);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('secret', 'secret', null, 2, 2, 9);
 commit;

@@ -701,7 +701,7 @@ begin
       figs := figs || f;
       news := news || public._give(u, f);
     end loop;
-    if p_kind = 'secret' then update public.players set secrets = secrets + 1 where id = u; end if;
+    if p_kind = 'secret' then update public.players set secrets = secrets + coalesce(p_count, 1) where id = u; end if;
   end if;
 
   return jsonb_build_object('prize', p_key, 'amount', p_amount, 'figures', to_jsonb(figs), 'new', to_jsonb(news));
@@ -1334,7 +1334,7 @@ create table if not exists public.advent_doors (
   primary key (user_id, year, day)
 );
 -- Door 25 (Christmas Day) is one extra door: a figure you missed, or, if you
--- opened every door, 10 free wheel spins (then figure_id is empty).
+-- opened every door, 3 free wheel spins (then figure_id is empty).
 alter table public.advent_doors drop constraint if exists advent_doors_day_check;
 alter table public.advent_doors add constraint advent_doors_day_check check (day between 1 and 25);
 alter table public.advent_doors alter column figure_id drop not null;
@@ -1366,7 +1366,7 @@ begin
 
   if p_day = 25 then
     -- Christmas Day: a figure you missed (one you don't have; the secret only if
-    -- you missed door 24), but only if you missed a door. Otherwise 10 free spins.
+    -- you missed door 24), but only if you missed a door. Otherwise 3 free spins.
     if (select count(*) from public.advent_doors where user_id = u and year = yr and day <= 24) < 24 then
       select f.id into fig from public.figures f
         where f.series_id = 'advent'
@@ -1375,9 +1375,9 @@ begin
         order by f.secret, random() limit 1;
     end if;
     if fig is null then
-      insert into public.advent_doors (user_id, year, day, figure_id, bonus_spins) values (u, yr, 25, null, 10);
-      update public.players set bonus_spins = bonus_spins + 10 where id = u;
-      return jsonb_build_object('bonus_spins', 10);
+      insert into public.advent_doors (user_id, year, day, figure_id, bonus_spins) values (u, yr, 25, null, 3);
+      update public.players set bonus_spins = bonus_spins + 3 where id = u;
+      return jsonb_build_object('bonus_spins', 3);
     end if;
     if (select secret from public.figures where id = fig) then
       update public.players set secrets = secrets + 1 where id = u;

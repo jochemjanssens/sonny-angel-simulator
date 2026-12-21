@@ -116,7 +116,7 @@ export default function LuckyWheel({ dailySpin, bonusSpins = 0, onSpin, onDone, 
                     {icon(p)}
                   </text>
                   <text x={C} y={C - R + 52} textAnchor="middle" className={`wheel__label ${p.kind === 'secret' ? 'is-secret' : ''}`}>
-                    {p.kind === 'cash' ? `€${p.amount}` : p.kind === 'secret' ? t('Secret') : `×${p.count}`}
+                    {p.kind === 'cash' ? `€${p.amount}` : `×${p.count}`}
                   </text>
                 </g>
               </g>
@@ -226,7 +226,7 @@ export default function LuckyWheel({ dailySpin, bonusSpins = 0, onSpin, onDone, 
             {WHEEL_PRIZES.map((p) => (
               <li key={p.key}>
                 <span>
-                  {icon(p)} {p.kind === 'cash' ? euro(p.amount) : p.kind === 'secret' ? t('Secret figure') : t(p.count > 1 ? '{n} random figures' : '{n} random figure', { n: p.count })}
+                  {icon(p)} {p.kind === 'cash' ? euro(p.amount) : p.kind === 'secret' ? t(p.count > 1 ? '{n} secret figures' : 'Secret figure', { n: p.count }) : t(p.count > 1 ? '{n} random figures' : '{n} random figure', { n: p.count })}
                 </span>
                 <span>{((p.weight / total) * 100).toLocaleString('en', { maximumFractionDigits: 1 })}%</span>
               </li>

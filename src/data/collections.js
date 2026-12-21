@@ -16,17 +16,18 @@ export const PUZZLE_REWARDS = { small: 5, medium: 10, large: 15 }
 
 // Daily lucky wheel. Every slice looks the same size on the wheel, but the
 // server draws with these weights (out of 1000), so the big prizes are rare.
+// Every prize is worth double what it used to be (the keys stayed the same).
 export const WHEEL_PRIZES = [
-  { key: 'cash5', label: '€5', kind: 'cash', amount: 5, weight: 300, color: '#FDE3EA' },
-  { key: 'fig1', label: '1 figure', kind: 'figures', count: 1, weight: 200, color: '#DFF1FA' },
-  { key: 'cash10', label: '€10', kind: 'cash', amount: 10, weight: 220, color: '#FFF1C9' },
-  { key: 'cash20', label: '€20', kind: 'cash', amount: 20, weight: 120, color: '#E3F5D6' },
-  { key: 'fig2', label: '2 figures', kind: 'figures', count: 2, weight: 50, color: '#EDE3FF' },
-  { key: 'cash15', label: '€15', kind: 'cash', amount: 15, weight: 55, color: '#FFE3D3' },
-  { key: 'cash50', label: '€50', kind: 'cash', amount: 50, weight: 30, color: '#FDE3EA' },
-  { key: 'fig3', label: '3 figures', kind: 'figures', count: 3, weight: 15, color: '#DFF1FA' },
-  { key: 'cash100', label: '€100', kind: 'cash', amount: 100, weight: 8, color: '#FFF1C9' },
-  { key: 'secret', label: 'Secret!', kind: 'secret', count: 1, weight: 2, color: '#FFE08A' },
+  { key: 'cash5', label: '€10', kind: 'cash', amount: 10, weight: 300, color: '#FDE3EA' },
+  { key: 'fig1', label: '2 figures', kind: 'figures', count: 2, weight: 200, color: '#DFF1FA' },
+  { key: 'cash10', label: '€20', kind: 'cash', amount: 20, weight: 220, color: '#FFF1C9' },
+  { key: 'cash20', label: '€40', kind: 'cash', amount: 40, weight: 120, color: '#E3F5D6' },
+  { key: 'fig2', label: '4 figures', kind: 'figures', count: 4, weight: 50, color: '#EDE3FF' },
+  { key: 'cash15', label: '€30', kind: 'cash', amount: 30, weight: 55, color: '#FFE3D3' },
+  { key: 'cash50', label: '€100', kind: 'cash', amount: 100, weight: 30, color: '#FDE3EA' },
+  { key: 'fig3', label: '6 figures', kind: 'figures', count: 6, weight: 15, color: '#DFF1FA' },
+  { key: 'cash100', label: '€200', kind: 'cash', amount: 200, weight: 8, color: '#FFF1C9' },
+  { key: 'secret', label: '2 secrets!', kind: 'secret', count: 2, weight: 2, color: '#FFE08A' },
 ]
 export const SECRET_ODDS = 144 // regular series: 1 in 144
 export const LIMITED_SECRET_ODDS = 72 // limited 6-figure series: 1 in 72

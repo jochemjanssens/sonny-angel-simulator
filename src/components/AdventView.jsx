@@ -74,7 +74,7 @@ export default function AdventView({ doors, inventory, onOpen }) {
             {t("From 1 to 24 December one door opens every day, with a blind box from the Advent Calendar Series: 24 angels you can only get here. Every door holds a figure you don't have yet, and door 24 holds the secret.")}
           </p>
           <p className="hero__text">{t("A door only opens on its own day: if you miss a day, that door stays closed.")}</p>
-          <p className="hero__text">{t('On Christmas Day there is one extra door: it gives you a figure you missed, or 10 free wheel spins if you opened every door.')}</p>
+          <p className="hero__text">{t('On Christmas Day there is one extra door: it gives you a figure you missed, or 3 free wheel spins if you opened every door.')}</p>
         </div>
       </div>
 
@@ -131,7 +131,7 @@ export default function AdventView({ doors, inventory, onOpen }) {
   )
 }
 
-// Door 25, under the others: on Christmas Day a figure you missed, or 10 free
+// Door 25, under the others: on Christmas Day a figure you missed, or 3 free
 // wheel spins if you didn't miss a door.
 function ChristmasDoor({ prize, figure, state, busy, onOpen }) {
   const { t } = useT()
@@ -149,7 +149,7 @@ function ChristmasDoor({ prize, figure, state, busy, onOpen }) {
             <span className="advent__xmas-text">{figure.name}</span>
           </>
         ) : (
-          <span className="advent__xmas-text">🎡 {t('10 free wheel spins')}</span>
+          <span className="advent__xmas-text">🎡 {t('{n} free wheel spins', { n: 3 })}</span>
         )
       ) : (
         <>
