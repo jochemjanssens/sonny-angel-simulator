@@ -1333,6 +1333,12 @@ create table if not exists public.advent_doors (
   opened_at timestamptz not null default now(),
   primary key (user_id, year, day)
 );
+-- Door 25 (Christmas Day) is one extra door: a figure you missed, or, if you
+-- opened every door, 10 free wheel spins (then figure_id is empty).
+alter table public.advent_doors drop constraint if exists advent_doors_day_check;
+alter table public.advent_doors add constraint advent_doors_day_check check (day between 1 and 25);
+alter table public.advent_doors alter column figure_id drop not null;
+alter table public.advent_doors add column if not exists bonus_spins int not null default 0;
 alter table public.advent_doors enable row level security;
 drop policy if exists "own doors" on public.advent_doors;
 create policy "own doors" on public.advent_doors for select to authenticated using (user_id = auth.uid());
@@ -1349,7 +1355,7 @@ declare u uuid := public._uid();
   fig text;
   fresh boolean;
 begin
-  if p_day is null or p_day < 1 or p_day > 24 then raise exception 'Unknown door'; end if;
+  if p_day is null or p_day < 1 or p_day > 25 then raise exception 'Unknown door'; end if;
   if extract(month from today) <> 12 or extract(day from today) < p_day then
     raise exception 'This door can''t be opened yet';
   end if;
@@ -1358,7 +1364,25 @@ begin
     raise exception 'You already opened this door';
   end if;
 
-  if p_day = 24 then
+  if p_day = 25 then
+    -- Christmas Day: a figure you missed (one you don't have; the secret only if
+    -- you missed door 24), but only if you missed a door. Otherwise 10 free spins.
+    if (select count(*) from public.advent_doors where user_id = u and year = yr and day <= 24) < 24 then
+      select f.id into fig from public.figures f
+        where f.series_id = 'advent'
+          and (not f.secret or not exists (select 1 from public.advent_doors d where d.user_id = u and d.year = yr and d.day = 24))
+          and not exists (select 1 from public.inventory i where i.user_id = u and i.figure_id = f.id and i.count > 0)
+        order by f.secret, random() limit 1;
+    end if;
+    if fig is null then
+      insert into public.advent_doors (user_id, year, day, figure_id, bonus_spins) values (u, yr, 25, null, 10);
+      update public.players set bonus_spins = bonus_spins + 10 where id = u;
+      return jsonb_build_object('bonus_spins', 10);
+    end if;
+    if (select secret from public.figures where id = fig) then
+      update public.players set secrets = secrets + 1 where id = u;
+    end if;
+  elsif p_day = 24 then
     select id into fig from public.figures where series_id = 'advent' and secret;
     update public.players set secrets = secrets + 1 where id = u;
   else

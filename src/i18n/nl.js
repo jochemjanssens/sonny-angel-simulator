@@ -637,4 +637,9 @@ export default {
   "Phone": "Gsm",
   "Your games here count for the phone ranking.": "Op dit toestel tellen je spellen mee voor de gsm-ranking.",
   "Your games here count for the computer ranking.": "Op dit toestel tellen je spellen mee voor de computerranking.",
+  "On Christmas Day there is one extra door: it gives you a figure you missed, or 10 free wheel spins if you opened every door.": "Op kerstdag gaat er nog \u00e9\u00e9n extra deurtje open: daarin zit een figuurtje dat je gemist hebt, of 10 gratis draaien aan het rad als je geen enkel deurtje gemist hebt.",
+  "Come back tomorrow for the Christmas door!": "Kom morgen terug voor het kerstdeurtje!",
+  "Christmas door": "Kerstdeurtje",
+  "10 free wheel spins": "10 gratis draaien",
+  "You didn't miss a single door, so the Christmas door holds {n} free wheel spins!": "Je hebt geen enkel deurtje gemist, dus in het kerstdeurtje zitten {n} gratis draaien aan het rad!",
 }

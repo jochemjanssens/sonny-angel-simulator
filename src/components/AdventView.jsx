@@ -20,14 +20,15 @@ export function adventToday() {
 // in the Sonny Angel simulator.
 export const adventVisible = () => BRAND === 'sonny' && [10, 11].includes(adventToday().getUTCMonth())
 
-// The doors you opened this year: { day: figure id }.
+// The doors you opened this year: { day: figure id }. Door 25 holds 'spins'
+// when it gave free wheel spins instead of a figure.
 export function useAdventDoors(userId) {
   const [doors, setDoors] = useState({})
   const year = adventToday().getUTCFullYear()
   const reload = useCallback(async () => {
     if (!adventVisible()) return
-    const { data } = await supabase.from('advent_doors').select('day, figure_id').eq('user_id', userId).eq('year', year)
-    setDoors(Object.fromEntries((data || []).map((r) => [r.day, r.figure_id])))
+    const { data } = await supabase.from('advent_doors').select('*').eq('user_id', userId).eq('year', year)
+    setDoors(Object.fromEntries((data || []).map((r) => [r.day, r.figure_id ?? (r.bonus_spins ? 'spins' : null)])))
   }, [userId, year])
   useEffect(() => {
     reload()
@@ -35,11 +36,12 @@ export function useAdventDoors(userId) {
   return { doors, reload }
 }
 
-// How many doors you can open right now (today's, if it's still closed).
+// How many doors you can open right now (today's, if it's still closed;
+// door 25 is the extra one on Christmas Day).
 export function readyDoors(doors) {
   const today = adventToday()
   const day = today.getUTCDate()
-  return today.getUTCMonth() === 11 && day <= 24 && !doors[day] ? 1 : 0
+  return today.getUTCMonth() === 11 && day <= 25 && !doors[day] ? 1 : 0
 }
 
 // The advent calendar: from 1 to 24 December one door a day, each with a blind
@@ -72,6 +74,7 @@ export default function AdventView({ doors, inventory, onOpen }) {
             {t("From 1 to 24 December one door opens every day, with a blind box from the Advent Calendar Series: 24 angels you can only get here. Every door holds a figure you don't have yet, and door 24 holds the secret.")}
           </p>
           <p className="hero__text">{t("A door only opens on its own day: if you miss a day, that door stays closed.")}</p>
+          <p className="hero__text">{t('On Christmas Day there is one extra door: it gives you a figure you missed, or 10 free wheel spins if you opened every door.')}</p>
         </div>
       </div>
 
@@ -82,7 +85,9 @@ export default function AdventView({ doors, inventory, onOpen }) {
             ? t("Today's door is waiting for you!")
             : dayOfMonth < 24
               ? t('Come back tomorrow for the next door!')
-              : t('Merry Christmas! 🎅')}
+              : dayOfMonth === 24
+                ? t('Come back tomorrow for the Christmas door!')
+                : t('Merry Christmas! 🎅')}
         <span className="advent__count">{t('{owned}/{total} collected', { owned, total: all.length })}</span>
       </p>
 
@@ -114,7 +119,45 @@ export default function AdventView({ doors, inventory, onOpen }) {
             </button>
           )
         })}
+        <ChristmasDoor
+          prize={doors[25]}
+          figure={all.find((f) => f.id === doors[25])}
+          state={doors[25] ? 'open' : !december || dayOfMonth < 25 ? 'locked' : dayOfMonth === 25 ? 'ready' : 'missed'}
+          busy={busy}
+          onOpen={() => open(25)}
+        />
       </div>
     </section>
+  )
+}
+
+// Door 25, under the others: on Christmas Day a figure you missed, or 10 free
+// wheel spins if you didn't miss a door.
+function ChristmasDoor({ prize, figure, state, busy, onOpen }) {
+  const { t } = useT()
+  return (
+    <button
+      className={`advent__door advent__door--xmas is-${state} ${state === 'ready' ? 'is-today' : ''}`}
+      disabled={state !== 'ready' || busy !== null}
+      onClick={onOpen}
+      aria-label={t('Christmas door')}
+    >
+      {state === 'open' ? (
+        figure ? (
+          <>
+            <Angel figure={figure} size={64} showHalo={false} />
+            <span className="advent__xmas-text">{figure.name}</span>
+          </>
+        ) : (
+          <span className="advent__xmas-text">🎡 {t('10 free wheel spins')}</span>
+        )
+      ) : (
+        <>
+          <span className="advent__day">🎄 25</span>
+          <span className="advent__xmas-text">{t('Christmas door')}</span>
+          {busy === 25 ? <span className="advent__hint">…</span> : state === 'ready' ? <span className="advent__hint">{t('Open!')}</span> : state === 'missed' ? <span className="advent__missed">{t('Missed')}</span> : <span className="advent__lock" aria-hidden>🔒</span>}
+        </>
+      )}
+    </button>
   )
 }

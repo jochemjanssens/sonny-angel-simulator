@@ -4826,3 +4826,29 @@ body.is-tet-focus {
   grid-area: drop;
   height: 50px;
 }
+
+/* door 25: the extra Christmas door under the others */
+.advent__door.advent__door--xmas {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 96px;
+  flex-direction: row;
+  gap: 12px;
+  background: linear-gradient(135deg, #c9a227, #f4d36b 50%, #c9a227);
+  color: #6b1020;
+}
+.advent__door--xmas .advent__day {
+  font-size: 1.6rem;
+}
+.advent__xmas-text {
+  font-size: 1.1rem;
+}
+.advent__door--xmas.is-open {
+  background: #fff8ef;
+  color: #2e8b57;
+}
+.advent__door--xmas.is-open .angel {
+  width: auto;
+  height: 84px;
+  margin-top: 0;
+}

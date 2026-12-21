@@ -67,6 +67,7 @@ function Game({ userId }) {
   const [wheelOpen, setWheelOpen] = useState(false)
   const giftAsked = useRef(false)
   const [prizes, setPrizes] = useState(null)
+  const [xmasSpins, setXmasSpins] = useState(null)
   const prizesAsked = useRef(false)
 
   const notify = useCallback((msg) => {
@@ -145,6 +146,14 @@ function Game({ userId }) {
     setFrozen({ inventory: state.inventory, firstSeen: state.firstSeen })
     try {
       const row = await rpc('open_advent_door', { p_day: day })
+      if (row.bonus_spins) {
+        // the Christmas door when you opened every door: free spins, no box
+        setFrozen(null)
+        setXmasSpins(row.bonus_spins)
+        game.refresh()
+        advent.reload()
+        return
+      }
       setOpening({ seriesId: 'advent', figureId: row.fig_id, isNew: row.is_new, key: Date.now() })
       game.refresh()
       advent.reload()
@@ -343,6 +352,32 @@ function Game({ userId }) {
           }}
           onClose={() => setPrizes(null)}
         />
+      )}
+
+      {xmasSpins && (
+        <div className="modal" role="dialog" aria-modal="true" onClick={() => setXmasSpins(null)}>
+          <div className="modal__card gift" onClick={(e) => e.stopPropagation()}>
+            <span className="gift__icon" aria-hidden>
+              🎄
+            </span>
+            <h2>{t('Merry Christmas! 🎅')}</h2>
+            <p>{t("You didn't miss a single door, so the Christmas door holds {n} free wheel spins!", { n: xmasSpins })}</p>
+            <div className="prizes__actions">
+              <button
+                className="btn btn--primary"
+                onClick={() => {
+                  setXmasSpins(null)
+                  setWheelOpen(true)
+                }}
+              >
+                {t('Spin the wheel!')}
+              </button>
+              <button className="btn btn--ghost" onClick={() => setXmasSpins(null)}>
+                {t('Close')}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {gift && (
