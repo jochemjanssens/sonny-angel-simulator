@@ -128,6 +128,21 @@ function BackFeature({ hat, c, a, sil, petal }) {
           })}
         </g>
       )
+    case 'cockapoo': {
+      // long, curly floppy ears: a column of curls on each side of the hood
+      const ear = sil ? SIL_DARK : a
+      const curls = [[0, 40, 9], [-3, 50, 10], [1, 60, 10.5], [-2, 70, 10], [1, 79, 9], [-1, 87, 7.5]]
+      return (
+        <g fill={ear} stroke={sil ? 'none' : shade(ear, 0.18)} strokeWidth="1.1">
+          {curls.map(([dx, y, r], i) => (
+            <g key={i}>
+              <circle cx={20 + dx} cy={y} r={r} />
+              <circle cx={100 - dx} cy={y} r={r} />
+            </g>
+          ))}
+        </g>
+      )
+    }
     case 'fluffy':
       return (
         <g fill={c}>
@@ -185,6 +200,21 @@ function BackFeature({ hat, c, a, sil, petal }) {
 function FrontFeature({ hat, c, a, sil }) {
   const leaf = sil ? SIL_DARK : LEAF
   switch (hat) {
+    case 'cockapoo': {
+      // a mop of curls on top of the head, with little curl lines
+      const top = [[38, 26, 8], [49, 20, 8.5], [60, 18, 9], [71, 20, 8.5], [82, 26, 8], [44, 30, 6.5], [55, 27, 7], [65, 27, 7], [76, 30, 6.5]]
+      return (
+        <g fill={sil ? SIL : c} stroke={sil ? 'none' : shade(c, 0.16)} strokeWidth="1.1">
+          {top.map(([x, y, r], i) => (
+            <circle key={i} cx={x} cy={y} r={r} />
+          ))}
+          {!sil &&
+            top.map(([x, y, r], i) => (
+              <path key={`l${i}`} d={`M${x - r * 0.45} ${y + r * 0.1} q${r * 0.45} ${-r * 0.6} ${r * 0.9} 0`} fill="none" stroke={shade(c, 0.22)} strokeWidth="1" strokeLinecap="round" />
+            ))}
+        </g>
+      )
+    }
     case 'leaf':
       return (
         <g>

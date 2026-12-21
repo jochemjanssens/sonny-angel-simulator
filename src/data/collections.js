@@ -16,7 +16,8 @@ export const PUZZLE_REWARDS = { small: 5, medium: 10, large: 15 }
 
 // Daily lucky wheel. Every slice looks the same size on the wheel, but the
 // server draws with these weights (out of 1000), so the big prizes are rare.
-// Every prize is worth double what it used to be (the keys stayed the same).
+// Every prize is worth double what it used to be (the keys stayed the same);
+// the secret is still one figure, but twice as likely.
 export const WHEEL_PRIZES = [
   { key: 'cash5', label: '€10', kind: 'cash', amount: 10, weight: 300, color: '#FDE3EA' },
   { key: 'fig1', label: '2 figures', kind: 'figures', count: 2, weight: 200, color: '#DFF1FA' },
@@ -27,7 +28,7 @@ export const WHEEL_PRIZES = [
   { key: 'cash50', label: '€100', kind: 'cash', amount: 100, weight: 30, color: '#FDE3EA' },
   { key: 'fig3', label: '6 figures', kind: 'figures', count: 6, weight: 15, color: '#DFF1FA' },
   { key: 'cash100', label: '€200', kind: 'cash', amount: 200, weight: 8, color: '#FFF1C9' },
-  { key: 'secret', label: '2 secrets!', kind: 'secret', count: 2, weight: 2, color: '#FFE08A' },
+  { key: 'secret', label: 'Secret!', kind: 'secret', count: 1, weight: 4, color: '#FFE08A' },
 ]
 export const SECRET_ODDS = 144 // regular series: 1 in 144
 export const LIMITED_SECRET_ODDS = 72 // limited 6-figure series: 1 in 72
@@ -410,6 +411,29 @@ const RAW_SERIES = [
       f('Gardener', '#FFFFFF', '#4D79B5', 'bunnyHood', 8, { outfit: { type: 'overalls', color: '#5A7FC0', print: 'buttons', printColor: '#FFD34D' }, extras: ['carrot:#FF8C2E'] }),
     ],
     secret: f('Snuffy', '#9A6440', '#7A4A2C', 'floppyEars', 190, { secret: true, plainSecret: true, hoodFace: true, outfit: { type: 'onesie', color: '#9A6440' } }),
+  },
+  {
+    id: 'cockapoo',
+    name: 'Cockapoo Series',
+    theme: '#D9A066',
+    price: 12.95,
+    tagline: 'Curly coats, floppy ears and a special one to find.',
+    figures: [
+      f('Apricot', '#F0B47A', '#E09A5C', 'cockapoo', 12, { extras: ['collar:#E5343A'] }),
+      f('Chocolate', '#7A4A2C', '#5E3820', 'cockapoo', 13, { extras: ['scarf:#4D79B5'] }),
+      f('Cream', '#F7E7CF', '#EAD3B0', 'cockapoo', 9, { extras: ['bow:#FF8FB1'] }),
+      f('Black', '#3A3236', '#2A2326', 'cockapoo', 11, { extras: ['collar:#F4C430'] }),
+      f('Red Fox', '#C9652E', '#A94F22', 'cockapoo', 14, { extras: ['bowtie:#2E8B57'] }),
+      f('Merle', '#B9BEC6', '#6C7480', 'cockapoo', 15, { pattern: 'spots', patternColor: '#5C636E', extras: ['collar:#7FD0EC'] }),
+      f('Parti', '#FFFFFF', '#A0663A', 'cockapoo', 13, { pattern: 'spots', patternColor: '#A0663A', extras: ['scarf:#E5343A'] }),
+      f('Phantom', '#2F2A2C', '#C98A4A', 'cockapoo', 12, { pattern: 'blaze', extras: ['collar:#E5343A'] }),
+      f('Champagne', '#EBD3A8', '#D9BC88', 'cockapoo', 10, { extras: ['pearls'] }),
+      f('Puppy Walk', '#E3B07E', '#C98F5A', 'cockapoo', 9, { outfit: { type: 'coat', color: '#FFD34D', print: 'buttons', printColor: '#2B2B2B', boots: '#E5343A' } }),
+      f('Bath Time', '#F7E7CF', '#EAD3B0', 'cockapoo', 10, { outfit: { type: 'onesie', color: '#BFE3F7', print: 'dots', printColor: '#FFFFFF' }, extras: ['bucket:#7FD0EC'] }),
+      f('Sleepy Pup', '#A9744A', '#8A5A34', 'cockapoo', 9, { outfit: { type: 'pyjama', color: '#C8B6E8', print: 'stars', printColor: '#FFE066' } }),
+    ],
+    // the special one: a golden cockapoo with little wings
+    secret: f('Golden Cockapoo', '#FFE08A', '#F4C430', 'cockapoo', 200, { secret: true, extras: ['wings:#FFFFFF', 'medal:#F4B73B'] }),
   },
   {
     id: 'advent',

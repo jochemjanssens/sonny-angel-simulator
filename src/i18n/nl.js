@@ -643,4 +643,5 @@ export default {
   "On Christmas Day there is one extra door: it gives you a figure you missed, or 3 free wheel spins if you opened every door.": "Op kerstdag gaat er nog \u00e9\u00e9n extra deurtje open: daarin zit een figuurtje dat je gemist hebt, of 3 gratis draaien aan het rad als je geen enkel deurtje gemist hebt.",
   "{n} free wheel spins": "{n} gratis draaien",
   "{n} secret figures": "{n} geheime figuurtjes",
+  "Curly coats, floppy ears and a special one to find.": "Krullende vachtjes, flaporen en \u00e9\u00e9n speciale om te vinden.",
 }

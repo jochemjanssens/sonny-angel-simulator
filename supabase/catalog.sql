@@ -706,6 +706,47 @@ insert into public.figures (id, series_id, value, secret, speed, accel, grip, we
 insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('miffy-secret', 'miffy', 190, true, null, null, null, null, null)
   on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
     speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.series (id, price, secret_odds, brand, shop) values ('cockapoo', 12.95, 144, 'sonny', true)
+  on conflict (id) do update set price = excluded.price, secret_odds = excluded.secret_odds, brand = excluded.brand, shop = excluded.shop;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-0', 'cockapoo', 12, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-1', 'cockapoo', 13, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-2', 'cockapoo', 9, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-3', 'cockapoo', 11, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-4', 'cockapoo', 14, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-5', 'cockapoo', 15, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-6', 'cockapoo', 13, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-7', 'cockapoo', 12, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-8', 'cockapoo', 10, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-9', 'cockapoo', 9, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-10', 'cockapoo', 10, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-11', 'cockapoo', 9, false, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
+insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('cockapoo-secret', 'cockapoo', 200, true, null, null, null, null, null)
+  on conflict (id) do update set series_id = excluded.series_id, value = excluded.value, secret = excluded.secret,
+    speed = excluded.speed, accel = excluded.accel, grip = excluded.grip, weight = excluded.weight, boost_stat = excluded.boost_stat;
 insert into public.series (id, price, secret_odds, brand, shop) values ('advent', 0, 72, 'sonny', false)
   on conflict (id) do update set price = excluded.price, secret_odds = excluded.secret_odds, brand = excluded.brand, shop = excluded.shop;
 insert into public.figures (id, series_id, value, secret, speed, accel, grip, weight, boost_stat) values ('advent-0', 'advent', 10, false, null, null, null, null, null)
@@ -1133,5 +1174,5 @@ insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values 
 insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash50', 'cash', 100, null, 30, 6);
 insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('fig3', 'figures', null, 6, 15, 7);
 insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('cash100', 'cash', 200, null, 8, 8);
-insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('secret', 'secret', null, 2, 2, 9);
+insert into public.wheel_prizes (key, kind, amount, count, weight, sort) values ('secret', 'secret', null, 1, 4, 9);
 commit;
