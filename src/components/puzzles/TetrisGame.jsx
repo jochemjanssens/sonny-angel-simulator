@@ -65,6 +65,7 @@ export default function TetrisGame({ puzzle, onSolved, onQuit }) {
   useEffect(() => {
     if (!focus) return
     document.body.classList.add('is-tet-focus')
+    window.getSelection()?.removeAllRanges() // anything still selected from the page before
     return () => document.body.classList.remove('is-tet-focus')
   }, [focus])
 
