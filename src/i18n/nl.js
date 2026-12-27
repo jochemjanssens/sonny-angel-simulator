@@ -646,4 +646,6 @@ export default {
   "Arrow keys or WASD to move, ↑ or X to rotate (Z for the other way), space to drop, P to pause.": "Pijltjes of WASD om te bewegen, ↑ of X om te draaien (Z de andere kant op), spatie om te laten vallen, P voor pauze.",
   "Rotate left": "Linksom draaien",
   "Rotate right": "Rechtsom draaien",
+  "A new version is ready": "Er is een nieuwe versie",
+  "Refresh": "Vernieuwen",
 }

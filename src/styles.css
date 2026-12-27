@@ -4951,3 +4951,11 @@ body.is-tet-focus {
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* "a new version is ready", above the install banner */
+.install--update {
+  z-index: 61;
+}
+.install--update .install__text {
+  flex: 1;
+}

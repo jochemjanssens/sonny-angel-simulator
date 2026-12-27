@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import InstallBanner from './components/InstallBanner'
+import UpdateBar from './components/UpdateBar'
 import { LanguageProvider } from './i18n'
 import { BRAND, BRANDS, BRAND_NAME } from './brand'
 import { applyInitialTheme } from './theme'
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')).render(
     <LanguageProvider>
       <App />
       <InstallBanner />
+      <UpdateBar />
     </LanguageProvider>
   </StrictMode>,
 )
