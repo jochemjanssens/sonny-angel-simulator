@@ -560,6 +560,7 @@ export default {
   "Pause": "Pauze",
   "Resume": "Verder",
   "Paused": "Gepauzeerd",
+  "Arrow keys or WASD to move, ↑ or X to rotate (Z for the other way), space to drop, P to pause.": "Pijltjes of WASD om te bewegen, ↑ of X om te draaien (Z de andere kant op), spatie om te laten vallen, P voor pauze.",
   "Lap {n}": "Ronde {n}",
   "Finished!": "Gefinisht!",
   "First time on the board this week!": "Jij bent de eerste op het bord deze week!",
@@ -643,9 +644,6 @@ export default {
   "{n} free wheel spins": "{n} gratis draaien",
   "{n} secret figures": "{n} geheime figuurtjes",
   "Curly coats, floppy ears and a special one to find.": "Krullende vachtjes, flaporen en \u00e9\u00e9n speciale om te vinden.",
-  "Arrow keys or WASD to move, ↑ or X to rotate (Z for the other way), space to drop, P to pause.": "Pijltjes of WASD om te bewegen, ↑ of X om te draaien (Z de andere kant op), spatie om te laten vallen, P voor pauze.",
-  "Rotate left": "Linksom draaien",
-  "Rotate right": "Rechtsom draaien",
   "A new version is ready": "Er is een nieuwe versie",
   "Refresh": "Vernieuwen",
 }
