@@ -57,6 +57,36 @@ function useFitWidth(ref, ready, focus) {
   return width
 }
 
+// Drawn icons: some Android phones show arrow characters as emoji.
+const ICONS = {
+  left: 'M15 5 L8 12 L15 19',
+  right: 'M9 5 L16 12 L9 19',
+  down: 'M5 9 L12 16 L19 9',
+  drop: 'M12 3 V15 M6 10 L12 16 L18 10 M5 21 H19',
+  rotate: 'M19 12 a7 7 0 1 1 -2.3 -5.2 M17.5 2.5 V7.3 H12.7',
+  rotateLeft: 'M5 12 a7 7 0 1 0 2.3 -5.2 M6.5 2.5 V7.3 H11.3',
+}
+const Icon = ({ name }) => (
+  <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={ICONS[name]} />
+  </svg>
+)
+
+// The little preview of the next piece.
+function MiniPiece({ label, piece }) {
+  return (
+    <span className="tet__next">
+      <small>{label}</small>
+      <span className="tet__next-grid">
+        {Array.from({ length: 8 }, (_, i) => {
+          const on = piece?.cells.some(([x, y]) => x === i % 4 && y === Math.floor(i / 4))
+          return <span key={i} className="tet__next-cell" style={on ? { background: piece.color } : undefined} />
+        })}
+      </span>
+    </span>
+  )
+}
+
 export default function TetrisGame({ puzzle, onSolved, onQuit }) {
   const { t } = useT()
   const rootRef = useRef(null)
@@ -333,17 +363,7 @@ export default function TetrisGame({ puzzle, onSolved, onQuit }) {
           {t('Lines')} <strong>{Math.min(g.lines, target)}</strong>
           {!endless && `/${target}`}
         </span>
-        <span className="tet__next" aria-label={t('Next piece')}>
-          {t('Next')}
-          <span className="tet__next-grid">
-            {Array.from({ length: 2 }, (_, y) =>
-              Array.from({ length: 4 }, (_, x) => {
-                const on = g.queued.cells.some(([cx, cy]) => cx === x && cy === y)
-                return <span key={`${x},${y}`} className="tet__next-cell" style={on ? { background: g.queued.color } : undefined} />
-              }),
-            )}
-          </span>
-        </span>
+        <MiniPiece label={t('Next')} piece={g.queued} />
         {endless ? (
           <span className="tet__earned">
             <strong>{euro(g.lines * TETRIS_LINE_REWARD)}</strong>
@@ -408,21 +428,18 @@ export default function TetrisGame({ puzzle, onSolved, onQuit }) {
         )}
       </div>
       <div className="tet__controls">
-        <button className="tet__btn tet__btn--left" {...hold('left')} aria-label={t('Move left')}>
-          ◀
-        </button>
-        <button className="tet__btn tet__btn--right" {...hold('right')} aria-label={t('Move right')}>
-          ▶
-        </button>
-        <button className="tet__btn tet__btn--down" {...hold('down')} aria-label={t('Move down')}>
-          ▼
-        </button>
-        <button className="tet__btn tet__btn--rotate" {...hold('rotate')} aria-label={t('Rotate')}>
-          ⟳
-        </button>
-        <button className="tet__btn tet__btn--drop" {...hold('drop')} aria-label={t('Drop')}>
-          ⤓
-        </button>
+        {[
+          ['left', 'Move left'],
+          ['down', 'Move down'],
+          ['right', 'Move right'],
+          ['drop', 'Drop'],
+          ['rotateLeft', 'Rotate left'],
+          ['rotate', 'Rotate right'],
+        ].map(([action, label]) => (
+          <button key={action} className={`tet__btn tet__btn--${action}`} {...hold(action)} aria-label={t(label)} title={t(label)}>
+            <Icon name={action} />
+          </button>
+        ))}
       </div>
       <p className="puzzle__hint tet__keys">{t('Arrow keys or WASD to move, ↑ or X to rotate (Z for the other way), space to drop, P to pause.')}</p>
     </div>

@@ -2806,7 +2806,7 @@ h3 {
 }
 .tet__controls {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
   margin-top: 10px;
   /* as wide as the screen allows, even when the board is narrower */
@@ -4802,35 +4802,63 @@ body.is-tet-focus {
 .tet--focus .tet__controls {
   margin-top: auto;
   padding-top: 12px;
-  grid-template-columns: 1fr 1fr 0.5fr 1.25fr;
+  /* arrows like on a keyboard for the left thumb (hard drop on top), the two
+     round rotate buttons for the right one, side by side at a slant */
+  grid-template-columns: repeat(3, 1fr) 0.35fr repeat(2, 1.15fr);
   grid-template-areas:
-    'left right . rotate'
-    'down down . drop';
-  gap: 10px;
+    '. drop . . rotl rotr'
+    'left down right . rotl rotr';
+  gap: 8px;
 }
 .tet--focus .tet__btn {
-  font-size: 1.7rem;
-  padding: 0;
   height: 62px;
   border-radius: 18px;
+}
+.tet--focus .tet__btn--drop {
+  height: 50px;
 }
 .tet--focus .tet__btn--left {
   grid-area: left;
 }
+.tet--focus .tet__btn--down {
+  grid-area: down;
+}
 .tet--focus .tet__btn--right {
   grid-area: right;
 }
-.tet--focus .tet__btn--down {
-  grid-area: down;
-  height: 50px;
-}
-.tet--focus .tet__btn--rotate {
-  grid-area: rotate;
-  font-size: 2.5rem;
-}
 .tet--focus .tet__btn--drop {
   grid-area: drop;
-  height: 50px;
+}
+.tet--focus .tet__btn--rotateLeft {
+  grid-area: rotl;
+  align-self: end;
+}
+.tet--focus .tet__btn--rotate {
+  grid-area: rotr;
+  align-self: start;
+}
+.tet--focus .tet__btn--rotateLeft,
+.tet--focus .tet__btn--rotate {
+  height: 74px;
+  border-radius: 999px;
+}
+.tet__btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  height: 48px;
+}
+.tet__btn svg {
+  width: 28px;
+  height: 28px;
+}
+.tet__next {
+  flex-direction: column;
+  gap: 3px;
+}
+.tet__next small {
+  font-size: 0.7rem;
+  line-height: 1;
 }
 
 /* door 25: the extra Christmas door under the others */
